@@ -1,0 +1,74 @@
+@model AdminRequestListViewModel
+@{
+    ViewData["Title"] = "All requests";
+}
+<div class="page-heading">
+    <h1>All requests</h1>
+    <p class="page-heading__meta">
+        <strong>@Model.AwaitingDecisionCount</strong> awaiting a decision
+    </p>
+</div>
+
+<form method="get" asp-action="Index" class="filters" role="search" aria-label="Filter requests">
+    <div class="form-group">
+        <label class="label" for="status">Status</label>
+        <select class="select" id="status" name="status" asp-items="Model.StatusOptions"></select>
+    </div>
+    <div class="form-group filters__search">
+        <label class="label" for="search">Search</label>
+        <input class="input" id="search" name="search" type="search" value="@Model.Search" aria-describedby="search-hint" />
+        <div class="hint" id="search-hint">Reference, requester, cost code, site or building</div>
+    </div>
+    <div class="form-group">
+        <label class="label" for="sort">Sort by</label>
+        <select class="select" id="sort" name="sort" asp-items="Model.SortOptions"></select>
+    </div>
+    <div class="filters__actions">
+        <button type="submit" class="button button--secondary">Apply</button>
+        @if (Model.IsFiltered)
+        {
+            <a class="button-link" asp-action="Index">Clear filters</a>
+        }
+    </div>
+</form>
+
+@if (Model.Requests.Count == 0)
+{
+    <div class="empty-state">
+        <p>@(Model.IsFiltered ? "No requests match these filters." : "No requests have been submitted yet.")</p>
+    </div>
+}
+else
+{
+    <div class="table-wrapper">
+        <table class="table">
+            <caption class="table__caption">@Model.Requests.Count @(Model.Requests.Count == 1 ? "request" : "requests")</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Reference</th>
+                    <th scope="col">Requester</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Start</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var request in Model.Requests)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@request.Id">@request.Reference</a></td>
+                        <td>@request.RequesterName</td>
+                        <td>
+                            @request.BuildingName
+                            <span class="secondary block">@request.SiteName, @request.RegionName</span>
+                        </td>
+                        <td>@DateDisplay.Format(request.StartDateTime)</td>
+                        <td>@DateDisplay.FormatUtc(request.CreatedAtUtc)</td>
+                        <td><partial name="_StatusTag" model="request.Status" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

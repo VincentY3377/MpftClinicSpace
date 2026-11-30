@@ -1,0 +1,41 @@
+@model AdminRequestDetailsViewModel
+@{
+    ViewData["Title"] = $"Request {Model.Request.Reference}";
+}
+<a class="back-link" asp-action="Index">Back to all requests</a>
+
+<partial name="_ErrorSummary" />
+
+<h1>Request @Model.Request.Reference</h1>
+
+<div class="details-layout">
+    <div class="details-layout__main">
+        <partial name="_RequestDetails" model="Model.Request" />
+    </div>
+
+    @if (Model.Request.Status == RequestStatus.Submitted)
+    {
+        <aside class="details-layout__side">
+            <section class="decision-panel" aria-labelledby="decision-heading">
+                <h2 class="decision-panel__title" id="decision-heading">Make a decision</h2>
+                <p>The requester will be sent an email with your decision.</p>
+
+                <form asp-action="Decide" asp-route-id="@Model.Request.Id" method="post" novalidate>
+                    <input type="hidden" asp-for="DecisionForm.ConcurrencyStamp" />
+
+                    <div class="form-group @Html.ErrorClassFor("DecisionForm.Reason")">
+                        <label class="label" asp-for="DecisionForm.Reason"></label>
+                        <div class="hint" id="DecisionForm_Reason-hint">Required if you reject the request. Included in the email.</div>
+                        <span class="field-error" id="DecisionForm_Reason-error" asp-validation-for="DecisionForm.Reason"></span>
+                        <textarea class="textarea" asp-for="DecisionForm.Reason" rows="4" maxlength="1000" aria-describedby="DecisionForm_Reason-hint DecisionForm_Reason-error"></textarea>
+                    </div>
+
+                    <div class="button-group button-group--stacked">
+                        <button type="submit" class="button" name="DecisionForm.Decision" value="Accept">Accept request</button>
+                        <button type="submit" class="button button--warning" name="DecisionForm.Decision" value="Reject">Reject request</button>
+                    </div>
+                </form>
+            </section>
+        </aside>
+    }
+</div>

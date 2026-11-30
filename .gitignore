@@ -1,0 +1,19 @@
+# Build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Test results
+TestResults/
+*.trx
+coverage*/
+
+# Local email capture (development only)
+**/App_Data/emails/
+
+# Local secrets
+appsettings.*.local.json

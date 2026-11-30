@@ -1,0 +1,160 @@
+@model CreateRequestViewModel
+@{
+    ViewData["Title"] = "Request a clinical space";
+}
+<a class="back-link" asp-action="Index">Back to my requests</a>
+
+<partial name="_ErrorSummary" />
+
+<h1>Request a clinical space</h1>
+<p class="lead">An administrator will review your request. You will get an email when it has been accepted or rejected.</p>
+
+<form asp-action="Create" method="post" novalidate class="form">
+
+    <h2 class="section-heading">Your details</h2>
+    <dl class="summary-list">
+        <div class="summary-list__row"><dt>Name</dt><dd>@Model.RequesterName</dd></div>
+        <div class="summary-list__row"><dt>Email address</dt><dd>@Model.RequesterEmail</dd></div>
+    </dl>
+    <p class="hint">These come from your account. Contact the IT service desk if they are wrong.</p>
+
+    <h2 class="section-heading">Budget</h2>
+
+    <div class="form-group @Html.ErrorClassFor("CostCode")">
+        <label class="label" asp-for="CostCode"></label>
+        <div class="hint" id="CostCode-hint">3 to 20 letters, numbers or hyphens, for example ABC123</div>
+        <span class="field-error" id="CostCode-error" asp-validation-for="CostCode"></span>
+        <input class="input input--width-10" asp-for="CostCode" autocomplete="off" spellcheck="false" aria-describedby="CostCode-hint CostCode-error" />
+    </div>
+
+    <div class="form-group @Html.ErrorClassFor("BudgetHolderName")">
+        <label class="label" asp-for="BudgetHolderName"></label>
+        <span class="field-error" id="BudgetHolderName-error" asp-validation-for="BudgetHolderName"></span>
+        <input class="input input--width-30" asp-for="BudgetHolderName" autocomplete="off" aria-describedby="BudgetHolderName-error" />
+    </div>
+
+    <div class="form-group @Html.ErrorClassFor("BudgetHolderEmail")">
+        <label class="label" asp-for="BudgetHolderEmail"></label>
+        <span class="field-error" id="BudgetHolderEmail-error" asp-validation-for="BudgetHolderEmail"></span>
+        <input class="input input--width-30" asp-for="BudgetHolderEmail" autocomplete="off" spellcheck="false" aria-describedby="BudgetHolderEmail-error" />
+    </div>
+
+    <h2 class="section-heading">Location</h2>
+    <div id="location-picker" data-base-url="@Url.Content("~/")">
+        <div class="form-group @Html.ErrorClassFor("RegionId")">
+            <label class="label" asp-for="RegionId"></label>
+            <span class="field-error" id="RegionId-error" asp-validation-for="RegionId"></span>
+            <select class="select" asp-for="RegionId" asp-items="Model.Regions" aria-describedby="RegionId-error">
+                <option value="">Select a region</option>
+            </select>
+        </div>
+
+        <div class="form-group @Html.ErrorClassFor("SiteId")">
+            <label class="label" asp-for="SiteId"></label>
+            <span class="field-error" id="SiteId-error" asp-validation-for="SiteId"></span>
+            <select class="select" asp-for="SiteId" asp-items="Model.Sites" aria-describedby="SiteId-error">
+                <option value="">@(Model.Sites.Count == 0 ? "Select a region first" : "Select a site")</option>
+            </select>
+        </div>
+
+        <div class="form-group @Html.ErrorClassFor("BuildingId")">
+            <label class="label" asp-for="BuildingId"></label>
+            <span class="field-error" id="BuildingId-error" asp-validation-for="BuildingId"></span>
+            <select class="select" asp-for="BuildingId" asp-items="Model.Buildings" aria-describedby="BuildingId-error">
+                <option value="">@(Model.Buildings.Count == 0 ? "Select a site first" : "Select a building")</option>
+            </select>
+        </div>
+    </div>
+
+    <h2 class="section-heading">When you need it</h2>
+    <p class="hint">Use UK time and the 24-hour clock.</p>
+
+    <div class="date-range">
+        <div class="form-group @Html.ErrorClassFor("StartDateTime")">
+            <label class="label" asp-for="StartDateTime"></label>
+            <span class="field-error" id="StartDateTime-error" asp-validation-for="StartDateTime"></span>
+            <input class="input" asp-for="StartDateTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" aria-describedby="StartDateTime-error" />
+        </div>
+
+        <div class="form-group @Html.ErrorClassFor("EndDateTime")">
+            <label class="label" asp-for="EndDateTime"></label>
+            <span class="field-error" id="EndDateTime-error" asp-validation-for="EndDateTime"></span>
+            <input class="input" asp-for="EndDateTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" aria-describedby="EndDateTime-error" />
+        </div>
+    </div>
+
+    <h2 class="section-heading">Requirements</h2>
+
+    <div class="form-group @Html.ErrorClassFor("SinkRequired")">
+        <fieldset class="fieldset" aria-describedby="SinkRequired-error">
+            <legend class="fieldset__legend">Do you need a sink?</legend>
+            <span class="field-error" id="SinkRequired-error" asp-validation-for="SinkRequired"></span>
+            <div class="radios radios--inline">
+                <div class="radios__item">
+                    <input class="radios__input" id="SinkRequired" type="radio" name="SinkRequired" value="true" checked="@(Model.SinkRequired == true)" />
+                    <label class="radios__label" for="SinkRequired">Yes</label>
+                </div>
+                <div class="radios__item">
+                    <input class="radios__input" id="SinkRequired-no" type="radio" name="SinkRequired" value="false" checked="@(Model.SinkRequired == false)" />
+                    <label class="radios__label" for="SinkRequired-no">No</label>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="form-group @Html.ErrorClassFor("ClinicalCouchRequired")">
+        <fieldset class="fieldset" aria-describedby="ClinicalCouchRequired-error">
+            <legend class="fieldset__legend">Do you need a clinical couch?</legend>
+            <span class="field-error" id="ClinicalCouchRequired-error" asp-validation-for="ClinicalCouchRequired"></span>
+            <div class="radios radios--inline">
+                <div class="radios__item">
+                    <input class="radios__input" id="ClinicalCouchRequired" type="radio" name="ClinicalCouchRequired" value="true" checked="@(Model.ClinicalCouchRequired == true)" />
+                    <label class="radios__label" for="ClinicalCouchRequired">Yes</label>
+                </div>
+                <div class="radios__item">
+                    <input class="radios__input" id="ClinicalCouchRequired-no" type="radio" name="ClinicalCouchRequired" value="false" checked="@(Model.ClinicalCouchRequired == false)" />
+                    <label class="radios__label" for="ClinicalCouchRequired-no">No</label>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="form-group @Html.ErrorClassFor("AdditionalRequirements")">
+        <label class="label" asp-for="AdditionalRequirements"></label>
+        <div class="hint" id="AdditionalRequirements-hint">For example, wheelchair access, a hearing loop or a nearby waiting area</div>
+        <span class="field-error" id="AdditionalRequirements-error" asp-validation-for="AdditionalRequirements"></span>
+        <textarea class="textarea" asp-for="AdditionalRequirements" rows="4" maxlength="1000" aria-describedby="AdditionalRequirements-hint AdditionalRequirements-error"></textarea>
+    </div>
+
+    <h2 class="section-heading">Terms and conditions</h2>
+
+    <details class="details">
+        <summary class="details__summary">Read the terms and conditions</summary>
+        <div class="details__text">
+            <p><strong>Placeholder terms for this exercise.</strong> A live service would link to the Trust's approved booking policy.</p>
+            <ol>
+                <li>The space must only be used for the clinical purpose described in this request.</li>
+                <li>The cost code holder agrees to any recharges for the booking.</li>
+                <li>Cancellations should be made as early as possible so the space can be reallocated.</li>
+                <li>The space must be left clean, tidy and ready for the next user.</li>
+            </ol>
+        </div>
+    </details>
+
+    <div class="form-group @Html.ErrorClassFor("AcceptTerms")">
+        <span class="field-error" id="AcceptTerms-error" asp-validation-for="AcceptTerms"></span>
+        <div class="checkboxes__item">
+            <input class="checkboxes__input" asp-for="AcceptTerms" aria-describedby="AcceptTerms-error" />
+            <label class="checkboxes__label" asp-for="AcceptTerms">I have read and accept the terms and conditions</label>
+        </div>
+    </div>
+
+    <div class="button-group">
+        <button type="submit" class="button">Submit request</button>
+        <a class="button-link" asp-action="Index">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/location-picker.js" asp-append-version="true"></script>
+}

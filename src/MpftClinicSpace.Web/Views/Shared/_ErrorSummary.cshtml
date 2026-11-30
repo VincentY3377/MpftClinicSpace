@@ -1,0 +1,29 @@
+@*
+    Error summary following the NHS / GOV.UK pattern: listed at the top of the page,
+    focused on load (see site.js), and each error links to its field.
+*@
+@{
+    var errors = ViewData.ModelState
+        .Where(entry => entry.Value is { Errors.Count: > 0 })
+        .SelectMany(entry => entry.Value!.Errors.Select(error => (Key: entry.Key, Message: error.ErrorMessage)))
+        .ToList();
+}
+@if (errors.Count > 0)
+{
+    <div class="error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1" data-error-summary>
+        <h2 class="error-summary__title" id="error-summary-title">There is a problem</h2>
+        <ul class="error-summary__list">
+            @foreach (var error in errors)
+            {
+                if (string.IsNullOrEmpty(error.Key))
+                {
+                    <li>@error.Message</li>
+                }
+                else
+                {
+                    <li><a href="#@(error.Key.Replace('.', '_'))">@error.Message</a></li>
+                }
+            }
+        </ul>
+    </div>
+}

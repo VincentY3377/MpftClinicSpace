@@ -1,0 +1,23 @@
+@{
+    var success = TempData[FlashMessages.Success] as string;
+    var warning = TempData[FlashMessages.Warning] as string;
+    var error = TempData[FlashMessages.Error] as string;
+}
+@if (success is not null)
+{
+    <div class="notification notification--success" role="status">
+        <p>@success</p>
+    </div>
+}
+@if (warning is not null)
+{
+    <div class="notification notification--warning" role="alert">
+        <p>@warning</p>
+    </div>
+}
+@if (error is not null)
+{
+    <div class="notification notification--error" role="alert">
+        <p>@error</p>
+    </div>
+}

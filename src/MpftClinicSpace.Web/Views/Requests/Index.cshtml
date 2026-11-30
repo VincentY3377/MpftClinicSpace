@@ -1,0 +1,50 @@
+@model IReadOnlyList<RequestSummary>
+@{
+    ViewData["Title"] = "My requests";
+}
+<div class="page-heading">
+    <h1>My requests</h1>
+    <a class="button" asp-action="Create">New request</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="empty-state">
+        <p>You have not made any requests yet.</p>
+        <p><a asp-action="Create">Request a clinical space</a></p>
+    </div>
+}
+else
+{
+    <div class="table-wrapper">
+        <table class="table">
+            <caption class="table__caption">Your clinical space requests, newest first</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Reference</th>
+                    <th scope="col">Location</th>
+                    <th scope="col">Start</th>
+                    <th scope="col">End</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var request in Model)
+                {
+                    <tr>
+                        <td><a asp-action="Details" asp-route-id="@request.Id">@request.Reference</a></td>
+                        <td>
+                            @request.BuildingName
+                            <span class="secondary block">@request.SiteName, @request.RegionName</span>
+                        </td>
+                        <td>@DateDisplay.Format(request.StartDateTime)</td>
+                        <td>@DateDisplay.Format(request.EndDateTime)</td>
+                        <td>@DateDisplay.FormatUtc(request.CreatedAtUtc)</td>
+                        <td><partial name="_StatusTag" model="request.Status" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

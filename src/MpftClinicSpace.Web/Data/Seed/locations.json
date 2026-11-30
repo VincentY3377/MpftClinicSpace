@@ -1,0 +1,214 @@
+{
+  "_comment": "Source: Practical_Exercise_Data_-_Applications_Developer_B6.xlsx, Buildings sheet. Structure: regions -> sites -> buildings.",
+  "regions": [
+    {
+      "name": "Staffordshire",
+      "sites": [
+        {
+          "name": "Stafford Community Health Hub",
+          "buildings": [
+            "Alder House",
+            "Birch House"
+          ]
+        },
+        {
+          "name": "Cannock Wellbeing Campus",
+          "buildings": [
+            "Cedar House",
+            "Hawthorn House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shropshire",
+      "sites": [
+        {
+          "name": "Shrewsbury Integrated Care Centre",
+          "buildings": [
+            "Rowan House",
+            "Willow House"
+          ]
+        },
+        {
+          "name": "Oswestry Community Clinic",
+          "buildings": [
+            "Sycamore House",
+            "Beech House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "West Midlands",
+      "sites": [
+        {
+          "name": "Birmingham South Health Centre",
+          "buildings": [
+            "Chestnut House",
+            "Linden House"
+          ]
+        },
+        {
+          "name": "Dudley Community Hospital Site",
+          "buildings": [
+            "Maple House",
+            "Oak House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Worcestershire",
+      "sites": [
+        {
+          "name": "Worcester Riverside Clinic",
+          "buildings": [
+            "Ash House",
+            "Elm House"
+          ]
+        },
+        {
+          "name": "Redditch Health & Wellbeing Centre",
+          "buildings": [
+            "Juniper House",
+            "Yew House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Warwickshire",
+      "sites": [
+        {
+          "name": "Nuneaton Wellbeing Hub",
+          "buildings": [
+            "Hazel House",
+            "Ivy House"
+          ]
+        },
+        {
+          "name": "Leamington Spa Community Clinic",
+          "buildings": [
+            "Heather House",
+            "Bracken House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Derbyshire",
+      "sites": [
+        {
+          "name": "Derby City Health Hub",
+          "buildings": [
+            "Fern House",
+            "Meadow House"
+          ]
+        },
+        {
+          "name": "Chesterfield Community Clinic",
+          "buildings": [
+            "Brook House",
+            "Riverside House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nottinghamshire",
+      "sites": [
+        {
+          "name": "Nottingham North Community Centre",
+          "buildings": [
+            "Hilltop House",
+            "Parkview House"
+          ]
+        },
+        {
+          "name": "Mansfield Health Hub",
+          "buildings": [
+            "Orchard House",
+            "Rosewood House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Leicestershire",
+      "sites": [
+        {
+          "name": "Leicester Central Clinic",
+          "buildings": [
+            "Stonebridge House",
+            "Kingsgate House"
+          ]
+        },
+        {
+          "name": "Loughborough Health Campus",
+          "buildings": [
+            "Queensgate House",
+            "Regent House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Northamptonshire",
+      "sites": [
+        {
+          "name": "Northampton East Clinic",
+          "buildings": [
+            "Victoria House",
+            "Churchill House"
+          ]
+        },
+        {
+          "name": "Kettering Community Health Hub",
+          "buildings": [
+            "Cavendish House",
+            "Lichfield House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lincolnshire",
+      "sites": [
+        {
+          "name": "Lincoln City Clinic",
+          "buildings": [
+            "Tamworth House",
+            "Trent House"
+          ]
+        },
+        {
+          "name": "Boston Community Health Centre",
+          "buildings": [
+            "Severn House",
+            "Avon House"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Herefordshire",
+      "sites": [
+        {
+          "name": "Hereford Community Clinic",
+          "buildings": [
+            "Meridian House",
+            "Northgate House"
+          ]
+        },
+        {
+          "name": "Ross-on-Wye Health Hub",
+          "buildings": [
+            "Southgate House",
+            "Westfield House"
+          ]
+        }
+      ]
+    }
+  ]
+}

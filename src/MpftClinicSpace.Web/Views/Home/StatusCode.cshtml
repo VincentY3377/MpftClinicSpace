@@ -1,0 +1,14 @@
+@model int
+@{
+    var (title, message) = Model switch
+    {
+        403 => ("You do not have access to this page", "Your account does not have permission to view this page."),
+        404 => ("Page not found", "Check the address is correct. If you followed a link to a request, it may not exist or may belong to someone else."),
+        429 => ("Too many attempts", "Wait a minute, then try again."),
+        _ => ("Something went wrong", "The service could not complete your request. Try again later.")
+    };
+    ViewData["Title"] = title;
+}
+<h1>@title</h1>
+<p>@message</p>
+<p><a asp-controller="Home" asp-action="Index">Go to the start page</a></p>

@@ -1,0 +1,11 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+<h1>Something went wrong</h1>
+<p>The service could not complete your request. Try again, and if the problem continues, contact the IT service desk.</p>
+@if (!string.IsNullOrEmpty(Model.RequestId))
+{
+    <p class="secondary">Quote this reference so the problem can be traced: <code>@Model.RequestId</code></p>
+}
+<p><a asp-controller="Home" asp-action="Index">Go to the start page</a></p>

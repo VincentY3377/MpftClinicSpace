@@ -1,0 +1,30 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Sign in";
+}
+<div class="narrow">
+    <partial name="_ErrorSummary" />
+
+    <h1>Sign in</h1>
+    <p class="lead">Use your MPFT Clinic Space account to request clinical areas or review requests.</p>
+
+    <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+        <input type="hidden" asp-for="ReturnUrl" />
+
+        <div class="form-group @Html.ErrorClassFor("Username")">
+            <label class="label" asp-for="Username"></label>
+            <span class="field-error" id="Username-error" asp-validation-for="Username"></span>
+            <input class="input" asp-for="Username" type="email" autocomplete="username" spellcheck="false" aria-describedby="Username-error" />
+        </div>
+
+        <div class="form-group @Html.ErrorClassFor("Password")">
+            <label class="label" asp-for="Password"></label>
+            <span class="field-error" id="Password-error" asp-validation-for="Password"></span>
+            <input class="input" asp-for="Password" autocomplete="current-password" aria-describedby="Password-error" />
+        </div>
+
+        <button type="submit" class="button">Sign in</button>
+    </form>
+
+    <p class="secondary">In a live environment you would sign in with your NHS Microsoft account. Demo accounts are listed in the README.</p>
+</div>

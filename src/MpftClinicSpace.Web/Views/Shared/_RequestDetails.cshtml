@@ -1,0 +1,62 @@
+@model RequestDetails
+
+<div class="status-line">
+    <span>Status</span>
+    <partial name="_StatusTag" model="Model.Status" />
+</div>
+
+@if (Model.Status != RequestStatus.Submitted)
+{
+    <div class="inset @(Model.Status == RequestStatus.Rejected ? "inset--rejected" : "inset--accepted")">
+        <p>
+            @(Model.Status == RequestStatus.Accepted ? "Accepted" : "Rejected") by @Model.DecidedByName
+            on @(DateDisplay.FormatUtc(Model.DecidedAtUtc)).
+        </p>
+        @if (!string.IsNullOrWhiteSpace(Model.DecisionReason))
+        {
+            <p class="inset__reason">
+                <strong>@(Model.Status == RequestStatus.Rejected ? "Reason:" : "Notes:")</strong>
+                @Model.DecisionReason
+            </p>
+        }
+    </div>
+}
+
+<h2 class="section-heading">Requester</h2>
+<dl class="summary-list">
+    <div class="summary-list__row"><dt>Name</dt><dd>@Model.RequesterName</dd></div>
+    <div class="summary-list__row"><dt>Email address</dt><dd>@Model.RequesterEmail</dd></div>
+</dl>
+
+<h2 class="section-heading">Budget</h2>
+<dl class="summary-list">
+    <div class="summary-list__row"><dt>Cost code</dt><dd>@Model.CostCode</dd></div>
+    <div class="summary-list__row"><dt>Budget holder</dt><dd>@Model.BudgetHolderName</dd></div>
+    <div class="summary-list__row"><dt>Budget holder email</dt><dd>@Model.BudgetHolderEmail</dd></div>
+</dl>
+
+<h2 class="section-heading">Location and time</h2>
+<dl class="summary-list">
+    <div class="summary-list__row"><dt>Region</dt><dd>@Model.RegionName</dd></div>
+    <div class="summary-list__row"><dt>Site</dt><dd>@Model.SiteName</dd></div>
+    <div class="summary-list__row"><dt>Building</dt><dd>@Model.BuildingName</dd></div>
+    <div class="summary-list__row"><dt>Start</dt><dd>@DateDisplay.Format(Model.StartDateTime)</dd></div>
+    <div class="summary-list__row"><dt>End</dt><dd>@DateDisplay.Format(Model.EndDateTime)</dd></div>
+</dl>
+
+<h2 class="section-heading">Requirements</h2>
+<dl class="summary-list">
+    <div class="summary-list__row"><dt>Sink</dt><dd>@(Model.SinkRequired ? "Required" : "Not required")</dd></div>
+    <div class="summary-list__row"><dt>Clinical couch</dt><dd>@(Model.ClinicalCouchRequired ? "Required" : "Not required")</dd></div>
+    <div class="summary-list__row">
+        <dt>Other requirements</dt>
+        <dd class="preserve-lines">@(string.IsNullOrWhiteSpace(Model.AdditionalRequirements) ? "None" : Model.AdditionalRequirements)</dd>
+    </div>
+</dl>
+
+<h2 class="section-heading">History</h2>
+<dl class="summary-list">
+    <div class="summary-list__row"><dt>Submitted</dt><dd>@DateDisplay.FormatUtc(Model.CreatedAtUtc)</dd></div>
+    <div class="summary-list__row"><dt>Terms accepted</dt><dd>@DateDisplay.FormatUtc(Model.TermsAcceptedAtUtc)</dd></div>
+    <div class="summary-list__row"><dt>Last updated</dt><dd>@DateDisplay.FormatUtc(Model.UpdatedAtUtc)</dd></div>
+</dl>

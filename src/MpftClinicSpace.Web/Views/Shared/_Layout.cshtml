@@ -1,0 +1,72 @@
+@{
+    var pageTitle = ViewData["Title"] as string;
+    var isSignedIn = User.Identity?.IsAuthenticated == true;
+    var isAdministrator = User.IsAdministrator();
+}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(string.IsNullOrEmpty(pageTitle) ? "MPFT Clinic Space" : $"{pageTitle} - MPFT Clinic Space")</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#maincontent">Skip to main content</a>
+
+    <header class="header">
+        <div class="width-container header__inner">
+            <a class="header__service" asp-controller="Home" asp-action="Index">
+                <span class="header__organisation">MPFT</span>
+                <span class="header__name">Clinic Space</span>
+            </a>
+
+            @if (isSignedIn)
+            {
+                <div class="header__account">
+                    <span class="header__user">
+                        @(User.Identity!.Name)
+                        <span class="header__role">@(isAdministrator ? "Administrator" : "Requester")</span>
+                    </span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="header__signout">
+                        <button type="submit" class="header__link-button">Sign out</button>
+                    </form>
+                </div>
+            }
+        </div>
+
+        @if (isSignedIn)
+        {
+            <nav class="navigation" aria-label="Main">
+                <ul class="width-container navigation__list">
+                    @if (isAdministrator)
+                    {
+                        <li><a class="navigation__link" asp-controller="AdminRequests" asp-action="Index">All requests</a></li>
+                    }
+                    else
+                    {
+                        <li><a class="navigation__link" asp-controller="Requests" asp-action="Index">My requests</a></li>
+                        <li><a class="navigation__link" asp-controller="Requests" asp-action="Create">New request</a></li>
+                    }
+                </ul>
+            </nav>
+        }
+    </header>
+
+    <div class="width-container">
+        <main class="main" id="maincontent" tabindex="-1">
+            <partial name="_FlashMessages" />
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="width-container">
+            <p>MPFT Clinic Space - demonstration application for the Applications Developer practical exercise.</p>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

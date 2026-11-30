@@ -1,0 +1,10 @@
+@model RequestStatus
+@{
+    var modifier = Model switch
+    {
+        RequestStatus.Accepted => "tag--accepted",
+        RequestStatus.Rejected => "tag--rejected",
+        _ => "tag--submitted"
+    };
+}
+<strong class="tag @modifier">@Model</strong>
